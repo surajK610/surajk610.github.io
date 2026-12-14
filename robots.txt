@@ -2,6 +2,27 @@
 permalink: /robots.txt
 ---
 User-agent: *
-Disallow:
+Disallow: /notes/
+
+User-agent: GPTBot
+Disallow: /notes/
+
+User-agent: ClaudeBot
+Disallow: /notes/
+
+User-agent: anthropic-ai
+Disallow: /notes/
+
+User-agent: Google-Extended
+Disallow: /notes/
+
+User-agent: CCBot
+Disallow: /notes/
+
+User-agent: PerplexityBot
+Disallow: /notes/
+
+User-agent: Bytespider
+Disallow: /notes/
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
