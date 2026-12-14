@@ -623,14 +623,14 @@
       },
       {
         id: 'flmsec',
-        title: 'FLMSec / Security Threat Modeling + Open-Weight Infra',
-        subtitle: 'Security mindset + Megatron/SGLang RL & 1T-scale evaluation',
-        summary: 'Threat-modeling mindset for foundation models paired with production experience debugging training–inference mismatch (Megatron trainer vs. SGLang inference) and scaling evals.',
-        bridge: 'Matches FAR.AI’s red-teaming / pre-deployment auditing culture and their immediate engineering reality (standing up B200/B300 nodes for Megatron RL on Qwen/Kimi).',
-        pushback: 'Jason may ask: “How do you avoid fooling yourself in an RL + probe pipeline?” Answer: Check training–inference numerical/kernel mismatch, keep independent behavioral verifiers outside the probe loop, and check grouped splits/FPR at realistic base rates.',
+        title: 'FLMSec / Security Threat Modeling + Open-Weight RL Infra & Scaling Evals',
+        subtitle: 'Adversarial threat modeling · Megatron trainer vs. SGLang inference mismatch · 1T-scale eval discipline',
+        summary: 'Three interlocking strengths: (1) Threat-modeling mindset (FLMSec): explicitly specify attacker capabilities, information access, covert channels, and worst-case adaptive evasion rather than only average-case benign metrics. (2) Debugging RL training–inference mismatch (Megatron trainer vs. SGLang rollout engine): numerical precision (FP8/BF16), KV-cache quantization, fused attention kernels, and tensor-parallel GEMM/padding differences cause log-prob divergence between rollout and trainer—triggering off-policy importance-ratio spikes (r = exp(log π_curr − log π_old)), noisy KL, and subtle hidden-state shifts that can silently break frozen activation probes unless verified on identical token sequences. (3) Scaling evals to 1T+ open-weight models: point-in-time zero-leakage harnesses, deterministic paired replays, grouped uncertainty estimation (bootstrapping by event/company/prompt rather than row), and separating genuine model capability from serving/harness artifacts.',
+        bridge: 'Directly matches FAR.AI’s red-teaming / pre-deployment auditing culture AND their immediate engineering reality: standing up B200/B300 nodes for Megatron RL on Qwen/Kimi where training–inference parity and clean activation extraction are make-or-break for Applied White-Box.',
+        pushback: 'Jason may ask: “How do you avoid fooling yourself in a scaled RL + white-box probe pipeline?” Answer: (1) Verify exact log-prob and hidden-state parity between rollout engine (SGLang/vLLM) and trainer (Megatron) on fixed prompts before trusting probe calibration; (2) Keep independent behavioral verifiers outside the probe optimization loop; (3) Calibrate session-level FPR at realistic base rates on grouped, unseen task families.',
         checks: [
-          { id: 'flm-1', text: 'Refresh one concrete threat-modeling takeaway from FLMSec.' },
-          { id: 'flm-2', text: 'Be ready to discuss Megatron/SGLang RL scaling & eval pitfalls cleanly in 60 seconds.' }
+          { id: 'flm-1', text: 'Refresh one concrete threat-modeling takeaway from FLMSec (attacker access + worst-case vs. average-case eval).' },
+          { id: 'flm-2', text: 'Be ready to explain Megatron vs. SGLang training–inference mismatch (log-prob & activation drift) cleanly in 60s.' }
         ]
       }
     ];
