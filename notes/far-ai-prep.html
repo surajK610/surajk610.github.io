@@ -18,10 +18,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f8fafc;
+      --background: #ffffff;
       --content: #ffffff;
       --card: #ffffff;
-      --sidebar: #f1f5f9;
+      --sidebar: #f8fafc;
       --border: #e2e8f0;
       --card-border: #e2e8f0;
       --foreground: #0f172a;
@@ -29,33 +29,13 @@
       --placeholder: #94a3b8;
       --primary: #2563eb;
       --primary-foreground: #ffffff;
-      --accent: #e0e7ff;
+      --accent: #eff6ff;
       --link: #2563eb;
       --success: #16a34a;
       --warning: #d97706;
       --error: #dc2626;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0b1120;
-        --content: #0f172a;
-        --card: #111827;
-        --sidebar: #0f172a;
-        --border: #1f2937;
-        --card-border: #1f2937;
-        --foreground: #f1f5f9;
-        --muted-foreground: #94a3b8;
-        --placeholder: #64748b;
-        --primary: #3b82f6;
-        --primary-foreground: #ffffff;
-        --accent: #1e293b;
-        --link: #60a5fa;
-        --success: #22c55e;
-        --warning: #f59e0b;
-        --error: #f87171;
-      }
-    }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }
+    body { background: #ffffff; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }
     .tab-active {
       background: var(--primary);
       color: var(--primary-foreground);
@@ -362,11 +342,12 @@
           </div>
 
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 space-y-1.5 leading-relaxed">
-            <div class="font-semibold">3. Mechanism, Early Commitment &amp; Zero-Update Forecast</div>
+            <div class="font-semibold">3. Mechanism, Early Commitment &amp; Opposing Objectives</div>
             <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">
-              <li><strong class="text-[var(--foreground)]">Default drift &gt; cue sensitivity (18,816 starts):</strong> Opposing hint odds lift actually <em>increases</em> (<strong>1.75× → 4.49×</strong>, +0.94 nats), but neutral default odds drop <strong>17×</strong> (−2.86 nats).</li>
-              <li><strong class="text-[var(--foreground)]">Early trajectory commitment:</strong> Handing even <code>K=1</code> opening token to the frozen model drops pass@1 <strong>94.8%→86.8%</strong> (0.8B) and <strong>−16.1pp</strong> (4B GCD). Neutral first token <code>"To"</code> concentrates 14.1%→90.6% (entropy 3.89→0.71 bits). Prompt-only LoRA masking costs −19.4pp.</li>
-              <li><strong class="text-[var(--foreground)]">Zero-update initial-gradient forecast:</strong> Score-function identity + LoRA tangent (<code>Ẇ = ḂA₀</code>) on frozen rollouts predicts early neutral drift direction in <strong>25/30 runs (r = 0.76)</strong> across 5 arithmetic families and separates REINFORCE vs. RFT on identical rollouts (<strong>13/15</strong> minibatch AdamW; <strong>15/15</strong> full-batch SGD).</li>
+              <li><strong class="text-[var(--foreground)]">Default drift &gt; cue sensitivity (18,816 starts):</strong> Opposing hint odds lift actually <em>increases</em> (<strong>1.75× → 4.49×</strong>, +0.94 nats; multiplier starts 53.7%→67.0% before RL vs. 6.6%→23.3% after), but neutral default odds drop <strong>17×</strong> (−2.86 nats) and overwhelm it.</li>
+              <li><strong class="text-[var(--foreground)]">Early trajectory commitment (handoff &amp; LoRA scaling wall):</strong> Returning even <code>K=1</code> opening token to the frozen model drops pass@1 <strong>94.8%→86.8%</strong> (0.8B; <code>K=8</code> drops to 73.6%) and <strong>−16.1pp</strong> on 4B GCD (where <code>K=16</code> recovers frozen steerability at a <strong>−21.4pp</strong> pass@1 cost). Neutral first token <code>"To"</code> concentrates 14.1%→90.6% (entropy 3.89→0.71 bits). Prompt-only LoRA masking costs −19.4pp, and no temporal intervention beats global LoRA scaling (<code>α ∈ {0.25, 0.50, 0.75}</code>).</li>
+              <li><strong class="text-[var(--foreground)]">Markup opposing-objectives result:</strong> On identical frozen rollouts where frozen majority (54.7%), conditional accuracy (+5.8pp), and positive-hit share (+18.4pp) all favor the multiplier, <strong>RFT</strong> (discards failures) locks all 3 seeds to <strong>100% multiplier</strong> while <strong>REINFORCE</strong> (penalizes failed multiplier shortcuts) drifts toward dollar increase—both reaching 84–88% accuracy.</li>
+              <li><strong class="text-[var(--foreground)]">Zero-update initial-gradient forecast:</strong> Using the score-function identity <code>b'(0) = E[s_v(y)|Z=B] − E[s_v(y)|Z=A]</code>, LoRA initial tangent <code>Ẇ = ḂA₀</code>, and first AdamW step <code>ΔB = −η g_B / (|g_B| + ε)</code> on disjoint frozen rollouts: predicts early neutral drift direction in <strong>25/30 runs (r = 0.76)</strong> across 5 arithmetic families (markup, distributive, percent, change differences, fraction/decimal) and orders paired REINFORCE vs. RFT drift in <strong>13/15</strong> minibatch AdamW (<strong>15/15</strong> full-batch SGD) pairs.</li>
             </ul>
           </div>
 
