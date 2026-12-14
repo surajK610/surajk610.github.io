@@ -241,7 +241,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  exclude: ['robots.txt', 'notes/far-ai-prep.html']
   uglifier_args:
     harmony: true
 
